@@ -155,10 +155,10 @@ function write(w,days,v){days.forEach(k=>{if(v)T[w][k]=v;else delete T[w][k]});s
 let cv='v';
 function openPicker(){
   if(document.getElementById('pk'))return;
-  const p2=n=>String(n).padStart(2,'0');let v=time.split(':').map(Number);
-  const col=(n,id)=>`<div class="pc" id="${id}">${Array.from({length:n},(_,i)=>`<div class="pi" data-i="${i}">${p2(i)}</div>`).join('')}</div>`;
+  const p2=n=>String(n).padStart(2,'0');let v=time.split(':').map(Number);v[1]=Math.min(3,Math.round(v[1]/15));
+  const col=(n,id,st)=>`<div class="pc" id="${id}">${Array.from({length:n},(_,i)=>`<div class="pi" data-i="${i}">${p2(i*st)}</div>`).join('')}</div>`;
   const d=document.createElement('div');d.id='pk';
-  d.innerHTML=`<div class="ps" role="dialog" aria-label="Choose time"><div class="pw"><div class="pbar"></div>${col(24,'ph')}<div class="pcol">:</div>${col(60,'pm')}</div><div class="pf"><button type="button" id="pok" aria-label="Confirm time">\u2705</button></div></div>`;
+  d.innerHTML=`<div class="ps" role="dialog" aria-label="Choose time"><div class="pw"><div class="pbar"></div>${col(24,'ph',1)}<div class="pcol">:</div>${col(4,'pm',15)}</div><div class="pf"><button type="button" id="pok" aria-label="Confirm time">\u2705</button></div></div>`;
   document.body.appendChild(d);
   [['ph',0],['pm',1]].forEach(([id,k])=>{const c=document.getElementById(id);
     const mark=()=>{[...c.children].forEach((x,i)=>x.classList.toggle('on',i===v[k]))};
@@ -166,7 +166,7 @@ function openPicker(){
     c.addEventListener('scroll',()=>{const i=Math.max(0,Math.min(c.children.length-1,Math.round(c.scrollTop/40)));if(i!==v[k]){v[k]=i;mark()}});
     c.addEventListener('click',e=>{const it=e.target.closest('.pi');if(it)c.scrollTo({top:it.dataset.i*40,behavior:'smooth'})});
   });
-  document.getElementById('pok').addEventListener('click',()=>{time=p2(v[0])+':'+p2(v[1]);d.remove();const y=scrollY;render();scrollTo(0,y)});
+  document.getElementById('pok').addEventListener('click',()=>{time=p2(v[0])+':'+p2(v[1]*15);d.remove();const y=scrollY;render();scrollTo(0,y)});
 }
 function render(){
   const w=ROUTE[page()];

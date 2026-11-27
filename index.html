@@ -20,7 +20,7 @@ main{max-width:640px;margin:0 auto;padding:20px 16px 20px}
 .bulbc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 8px}
 .bl{display:block;line-height:0;border-radius:12px;-webkit-tap-highlight-color:transparent}.bl:focus-visible{outline:2px solid var(--ink)}.bulbc svg{width:110px;height:130px}
 .tri{min-height:44px;min-width:64px;padding:0;border:0;background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}.tri.ph{display:block;visibility:hidden}.tri:active{color:var(--amber)}
-.big{line-height:44px;height:44px;text-align:center}.big.o{font-size:20px}.nm{font-weight:600;font-family:Chewy,cursive;font-size:22px}.big{font-size:30px;font-weight:600}
+.big{line-height:44px;height:44px;text-align:center}.big.o{font-size:20px}.big.fo{color:#7d93ab}.nm{font-weight:600;font-family:Chewy,cursive;font-size:22px}.big{font-size:30px;font-weight:600}
 .st{color:var(--ink2)}
 .corners{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:24px}
 .corner{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1.5px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;font-size:12px;line-height:16px;font-weight:600;min-height:56px}
@@ -107,13 +107,13 @@ async function pull(){
 }
 const page=()=>(location.hash.replace(/^#\/?/,'')||'').toLowerCase();
 
-function bulb(on,cls){const c=on?'#f59a23':'#a9a6a7';
-return `<svg viewBox="0 0 100 120" aria-hidden="true">${on?`<g stroke="${c}" stroke-width="5" stroke-linecap="round"><path d="M50 4v10"/><path d="M14 22l8 7"/><path d="M86 22l-8 7"/><path d="M6 52h10"/><path d="M94 52h-10"/></g>`:''}<path d="M50 20c-18 0-30 13-30 29 0 11 6 18 12 25 4 5 5 8 5 14h26c0-6 1-9 5-14 6-7 12-14 12-25 0-16-12-29-30-29z" fill="${on?'#fdebc8':'#e9e6e4'}" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><path d="M40 90h20M41 100h18M44 110h12" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M44 74c0-10 6-14 6-22s-8-8-8-2" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/></svg>`}
+function bulb(on,cls){const u=cls==='u',c=on?'#f59a23':u?'#7d93ab':'#a9a6a7';
+return `<svg viewBox="0 0 100 120" aria-hidden="true">${on?`<g stroke="${c}" stroke-width="5" stroke-linecap="round"><path d="M50 4v10"/><path d="M14 22l8 7"/><path d="M86 22l-8 7"/><path d="M6 52h10"/><path d="M94 52h-10"/></g>`:''}<path d="M50 20c-18 0-30 13-30 29 0 11 6 18 12 25 4 5 5 8 5 14h26c0-6 1-9 5-14 6-7 12-14 12-25 0-16-12-29-30-29z" fill="${on?'#fdebc8':u?'none':'#e9e6e4'}" stroke="${c}" stroke-width="5" stroke-linejoin="round"${u?' stroke-dasharray="7 7"':''}/><path d="M40 90h20M41 100h18M44 110h12" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M44 74c0-10 6-14 6-22s-8-8-8-2" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/></svg>`}
 
 const tri=(w,t,o,d,ch,txt)=>t&&!o?`<button class="tri" data-step="${d}" data-w="${w}" aria-label="${PEOPLE[w].name} 15 minutes ${txt}">${ch}</button>`:`<span class="tri ph" aria-hidden="true"></span>`;
 function renderHome(){
   const tA=T.a[todayIso]||'',tB=T.b[todayIso]||'';
-  const card=(w,t)=>{const o=t==='out';return `<div class="bulbc"><a class="bl" href="#/${w==='a'?'gan':'lan'}" aria-label="${PEOPLE[w].name}'s FAN time schedule">${bulb(!!t&&!o)}</a><div class="nm">${PEOPLE[w].name}</div>${tri(w,t,o,-15,'&#9650;','earlier')}<div class="big${o||!t?' o':''}">${o?'EAT Outside XD':(t||'FAN FOU❓')}</div>${tri(w,t,o,15,'&#9660;','later')}<div class="st">${o?'🥺👋':t?'😋🍽️':'🤔⏰❓'}</div></div>`};
+  const card=(w,t)=>{const o=t==='out';return `<div class="bulbc"><a class="bl" href="#/${w==='a'?'gan':'lan'}" aria-label="${PEOPLE[w].name}'s FAN time schedule">${bulb(!!t&&!o,!t&&!o?'u':'')}</a><div class="nm">${PEOPLE[w].name}</div>${tri(w,t,o,-15,'&#9650;','earlier')}<div class="big${o||!t?' o':''}${!t&&!o?' fo':''}">${o?'EAT Outside XD':(t||'FAN FOU❓')}</div>${tri(w,t,o,15,'&#9660;','later')}<div class="st">${o?'🥺👋':t?'😋🍽️':'🤔⏰❓'}</div></div>`};
   return `<div class="home"><div class="head"><h1 class="title big1">FAN ?</h1><p class="sub">😋😋🥔🍠🍗🥬🍚🍜 🥂</p></div>
   <div class="stage"><div class="grid">${card('a',tA)}${card('b',tB)}</div></div>
   </div>`;

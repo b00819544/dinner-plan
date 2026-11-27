@@ -15,7 +15,7 @@ main{max-width:640px;margin:0 auto;padding:20px 16px 20px}
 .title{font:400 64px/1.05 Chewy,"Comic Sans MS","Marker Felt",cursive;text-align:center;margin:36px 0 4px;color:#d9791a;text-shadow:3px 3px 0 #251f21;letter-spacing:.02em}
 .sub{text-align:center;color:var(--ink2);margin:0 0 8px}
 .home{min-height:calc(100vh - 40px);display:flex;flex-direction:column}
-.stage{flex:1;display:flex;flex-direction:column;justify-content:center}
+.head{flex:1;display:flex;flex-direction:column;justify-content:center}.title.big1{font-size:clamp(92px,30vw,150px);margin:0 0 8px}.stage{flex:1;display:flex;flex-direction:column;justify-content:center}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bulbc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 8px}
 .bl{display:block;line-height:0;border-radius:12px;-webkit-tap-highlight-color:transparent}.bl:focus-visible{outline:2px solid var(--ink)}.bulbc svg{width:110px;height:130px}
@@ -50,7 +50,7 @@ input{font:inherit;font-size:18px;color:var(--ink);min-height:44px;padding:0 8px
 .rng{display:flex;flex-wrap:wrap;gap:12px}.rng label{flex:1 1 140px}
 .bold{font-weight:600;margin-top:12px}
 .foot{color:var(--ink2);margin-top:28px;border-top:1px solid var(--line);padding-top:12px;font-size:13px}
-@media(max-width:380px){.title{font-size:52px}}
+@media(max-width:380px){.title{font-size:52px}.title.big1{font-size:clamp(92px,30vw,150px)}}
 </style>
 </head>
 <body>
@@ -108,7 +108,7 @@ const tri=(w,t,o,d,ch,txt)=>t&&!o?`<button class="tri" data-step="${d}" data-w="
 function renderHome(){
   const tA=T.a[todayIso]||'',tB=T.b[todayIso]||'';
   const card=(w,t)=>{const o=t==='out';return `<div class="bulbc"><a class="bl" href="#/${w==='a'?'gan':'lan'}" aria-label="${PEOPLE[w].name}'s FAN time schedule">${bulb(!!t&&!o)}</a><div class="nm">${PEOPLE[w].name}</div>${tri(w,t,o,-15,'&#9650;','earlier')}<div class="big${o||!t?' o':''}">${o?'EAT Outside XD':(t||'FAN FOU❓')}</div>${tri(w,t,o,15,'&#9660;','later')}<div class="st">${o?'🥺👋':t?'😋🍽️':'🤔⏰❓'}</div></div>`};
-  return `<div class="home"><h1 class="title">FAN ?</h1><p class="sub">😋😋🥔🍠🍗🥬🍚🍜 🥂</p>
+  return `<div class="home"><div class="head"><h1 class="title big1">FAN ?</h1><p class="sub">😋😋🥔🍠🍗🥬🍚🍜 🥂</p></div>
   <div class="stage"><div class="grid">${card('a',tA)}${card('b',tB)}</div></div>
   </div>`;
 }

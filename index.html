@@ -107,7 +107,7 @@ return `<svg viewBox="0 0 100 120" aria-hidden="true">${on?`<g stroke="${c}" str
 const tri=(w,t,o,d,ch,txt)=>t&&!o?`<button class="tri" data-step="${d}" data-w="${w}" aria-label="${PEOPLE[w].name} 15 minutes ${txt}">${ch}</button>`:`<span class="tri ph" aria-hidden="true"></span>`;
 function renderHome(){
   const tA=T.a[todayIso]||'',tB=T.b[todayIso]||'';
-  const card=(w,t)=>{const o=t==='out';return `<div class="bulbc"><a class="bl" href="#/${w==='a'?'gan':'lan'}" aria-label="${PEOPLE[w].name}'s FAN time schedule">${bulb(!!t&&!o)}</a><div class="nm">${PEOPLE[w].name}</div>${tri(w,t,o,-15,'&#9650;','earlier')}<div class="big${o?' o':''}">${o?'EAT Outside XD':(t||'--:--')}</div>${tri(w,t,o,15,'&#9660;','later')}<div class="st">${o?'Not home for dinner':t?'Home time today':'Not set'}</div></div>`};
+  const card=(w,t)=>{const o=t==='out';return `<div class="bulbc"><a class="bl" href="#/${w==='a'?'gan':'lan'}" aria-label="${PEOPLE[w].name}'s FAN time schedule">${bulb(!!t&&!o)}</a><div class="nm">${PEOPLE[w].name}</div>${tri(w,t,o,-15,'&#9650;','earlier')}<div class="big${o||!t?' o':''}">${o?'EAT Outside XD':(t||'FAN FOU❓')}</div>${tri(w,t,o,15,'&#9660;','later')}<div class="st">${o?'🥺👋':t?'😋🍽️':'🤔⏰❓'}</div></div>`};
   return `<div class="home"><h1 class="title">FAN ?</h1><p class="sub">😋😋🥔🍠🍗🥬🍚🍜 🥂</p>
   <div class="stage"><div class="grid">${card('a',tA)}${card('b',tB)}</div></div>
   </div>`;

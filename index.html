@@ -19,7 +19,7 @@ main{max-width:640px;margin:0 auto;padding:20px 16px 20px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bulbc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 8px}
 .bulbc svg{width:110px;height:130px}
-.nm{font-weight:600;font-family:Chewy,cursive;font-size:22px}.big{font-size:30px;font-weight:600}
+.big.o{font-size:20px;line-height:26px;text-align:center}.nm{font-weight:600;font-family:Chewy,cursive;font-size:22px}.big{font-size:30px;font-weight:600}
 .st{color:var(--ink2)}
 .corners{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:24px}
 .corner{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1.5px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;font-size:12px;line-height:16px;font-weight:600;min-height:56px}
@@ -104,7 +104,7 @@ return `<svg viewBox="0 0 100 120" aria-hidden="true">${on?`<g stroke="${c}" str
 
 function renderHome(){
   const tA=T.a[todayIso]||'',tB=T.b[todayIso]||'';
-  const card=(w,t)=>{const o=t==='out';return `<div class="bulbc">${bulb(!!t&&!o)}<div class="nm">${PEOPLE[w].name}</div><div class="big">${o?'EAT Outside XD':(t||'--:--')}</div><div class="st">${o?'Not home for dinner':t?'Home time today':'Not set'}</div></div>`};
+  const card=(w,t)=>{const o=t==='out';return `<div class="bulbc">${bulb(!!t&&!o)}<div class="nm">${PEOPLE[w].name}</div><div class="big${o?' o':''}">${o?'EAT Outside XD':(t||'--:--')}</div><div class="st">${o?'Not home for dinner':t?'Home time today':'Not set'}</div></div>`};
   return `<div class="home"><h1 class="title">FAN ?</h1><p class="sub">Today's home time</p>
   <div class="stage"><div class="grid">${card('a',tA)}${card('b',tB)}</div></div>
   <div class="corners"><a class="corner" href="#/gan">${bulb(true)}<span>GAN's FAN time schedule</span></a><a class="corner r" href="#/lan">${bulb(true)}<span>LAN's FAN time schedule</span></a></div></div>`;

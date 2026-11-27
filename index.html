@@ -4,22 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Who's home for dinner</title>
+<title>FAN ?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#251f21;--ink2:#585254;--line:#eae9ea;--teal:#73a89a;--amber:#f59a23;--sand:#f4efec;--glow:#fdebc8}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font:15px/24px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
-main{max-width:640px;margin:0 auto;padding:28px 20px 60px}
-h1{font:400 30px/36px Georgia,serif;letter-spacing:-.025em;margin:0 0 8px}
-h2{font:400 21px/28px Georgia,serif;margin:32px 0 8px}
-.lab{color:var(--ink2);margin:28px 0 8px}
-p{margin:0 0 8px}.hint{color:var(--ink2)}
+body{margin:0;background:#fffdf8;color:var(--ink);font:15px/24px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+main{max-width:640px;margin:0 auto;padding:20px 16px 20px}
+.title{font:400 64px/1.05 Chewy,"Comic Sans MS","Marker Felt",cursive;text-align:center;margin:36px 0 4px;color:#d9791a;text-shadow:3px 3px 0 #251f21;letter-spacing:.02em}
+.sub{text-align:center;color:var(--ink2);margin:0 0 8px}
+.home{min-height:calc(100vh - 40px);display:flex;flex-direction:column}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 8px;border:1px solid var(--line);border-radius:12px;min-width:0}
-.card.me{border-color:var(--teal)}
-.card svg{width:76px;height:90px}
-.nm{font-weight:600;text-align:center;overflow-wrap:anywhere}.big{font-size:24px;font-weight:600}
-.st{color:var(--ink2)}.bold{font-weight:600;margin-top:12px}
+.bulbc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 8px}
+.bulbc svg{width:110px;height:130px}
+.nm{font-weight:600;font-family:Chewy,cursive;font-size:22px}.big{font-size:30px;font-weight:600}
+.st{color:var(--ink2)}
+.corners{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:24px}
+.corner{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1.5px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;font-size:12px;line-height:16px;font-weight:600;min-height:56px}
+.corner.r{flex-direction:row-reverse;text-align:right}
+.corner svg{width:28px;height:34px;flex:none}
+h2{font:400 22px/28px Chewy,cursive;margin:28px 0 8px}
+.lab{color:var(--ink2)}
+p{margin:0 0 8px}.hint{color:var(--ink2)}
+.back{display:inline-block;margin:4px 0;color:var(--ink);font-weight:600}
 .seg,.chips,.act{display:flex;flex-wrap:wrap;gap:8px}
 button{font:inherit;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer}
 button.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
@@ -28,32 +37,32 @@ button:disabled{opacity:.4;cursor:default}
 .mt{font-weight:600;margin:12px 0 6px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
 .dow{text-align:center;color:var(--ink2)}
-.day{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:58px;padding:4px 0;min-width:0;font-size:13px}
+.day{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:54px;padding:4px 0;min-width:0;font-size:13px}
 .day.off{opacity:.35;cursor:default}.day.today{box-shadow:inset 0 0 0 1px var(--ink)}
 .day.sel{background:var(--glow);border-color:var(--amber)}
-.day b{font-size:13px}.day i{font-style:normal;font-size:10.5px;line-height:14px;color:var(--ink2);letter-spacing:-.03em}.day i.a{color:var(--ink)}
+.day b{font-size:13px}.day i{font-style:normal;font-size:11px;line-height:14px;color:var(--ink)}
 label{display:flex;flex-direction:column;gap:4px;color:var(--ink2);margin:0 0 12px}
 input{font:inherit;font-size:18px;color:var(--ink);min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:4px;background:#fff;width:100%;max-width:220px}
 .rng{display:flex;flex-wrap:wrap;gap:12px}.rng label{flex:1 1 140px}
-.foot{color:var(--ink2);margin-top:36px;border-top:1px solid var(--line);padding-top:12px}
-@media(min-width:700px){.day{min-height:72px}.day i{font-size:12px}}
-@media(max-width:340px){.day i{font-size:9px}}
+.bold{font-weight:600;margin-top:12px}
+.foot{color:var(--ink2);margin-top:28px;border-top:1px solid var(--line);padding-top:12px;font-size:13px}
+@media(max-width:380px){.title{font-size:52px}}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script>
-// Shared store (free public JSON store). Each person only writes their own object.
-const STORE = "https://api.restful-api.dev/objects/";
-const IDS = {a:"ff808181a09d98f701a21e8ea41a68a5", b:"ff808181a09d98f701a21e8ea55a68a6"};
+const URL_="https://qiyjmqldzpdcapauvkpw.supabase.co/rest/v1/dinner_times";
+const KEY="sb_publishable_fHM1jS-IlZRIryasnJulhA_Fv0xM_4U";
+const H={apikey:KEY,Authorization:"Bearer "+KEY};
+const PEOPLE={a:{name:"GAN"},b:{name:"LAN"}};
+const ROUTE={gan:'a',lan:'b'};
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const toMin=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
 const wd=d=>(d.getDay()+6)%7;
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
 const ANCHOR=new Date(2026,10,27),N=130;
 const dayIdx=k=>Math.round((parse(k)-ANCHOR)/864e5);
 function enc(t){const a=Array(N).fill('---');for(const k in t){const i=dayIdx(k);if(i>=0&&i<N)a[i]=toMin(t[k]).toString(36).padStart(3,'0')}return a.join('')}
@@ -62,38 +71,44 @@ const today=new Date(),todayIso=iso(today);
 const first=parse(todayIso);const last=new Date(first);last.setMonth(last.getMonth()+3);last.setDate(last.getDate()-1);
 const inRange=k=>k>=iso(first)&&k<=iso(last);
 
-let S;try{S=JSON.parse(localStorage.getItem('dinner.v1'))}catch(e){}
-S=S||{me:'a',a:{name:'Klein',t:{}},b:{name:'Roommate',t:{}}};
-let sel=[],time='19:00',pat=[1,1,1,1,1,0,0],from=iso(first),to=iso(last),msg='',sync='';
+let T={a:{},b:{}};
+try{const s=JSON.parse(localStorage.getItem('dinner.v2'));if(s)T=s}catch(e){}
+let sel=[],time='19:00',pat=[1,1,1,1,1,0,0],from=iso(first),to=iso(last),msg='',sync='',pending=0;
 
-function save(push=true){
-  try{localStorage.setItem('dinner.v1',JSON.stringify(S))}catch(e){}
-  if(STORE&&push){
-    fetch(STORE+IDS[S.me],{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'dinner-'+S.me,data:{name:S[S.me].name,c:enc(S[S.me].t)}})})
-      .then(r=>{sync=r.ok?'Saved and shared.':'Could not save to the shared store.';render()})
-      .catch(()=>{sync='Could not reach the shared store.';render()});
-  }
+function cache(){try{localStorage.setItem('dinner.v2',JSON.stringify(T))}catch(e){}}
+function save(w){
+  cache();pending++;
+  fetch(URL_+"?person=eq."+w,{method:'PATCH',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({name:PEOPLE[w].name,c:enc(T[w])})})
+    .then(r=>{sync=r.ok?'Saved and shared.':'Could not save to the shared store.'})
+    .catch(()=>{sync='Could not reach the shared store.'})
+    .finally(()=>{pending--;render()});
 }
 async function pull(){
-  if(!STORE)return;
-  for(const w of ['a','b']){
-    if(w===S.me&&Object.keys(S[w].t).length)continue;
-    try{const r=await fetch(STORE+IDS[w],{cache:'no-store'});if(r.ok){const j=(await r.json()).data;if(j&&typeof j.c==='string'&&j.name){S[w]={name:j.name,t:dec(j.c)}}}}catch(e){}
-  }
-  try{localStorage.setItem('dinner.v1',JSON.stringify(S))}catch(e){}
-  if(!document.activeElement||!['INPUT'].includes(document.activeElement.tagName))render();
+  try{
+    const r=await fetch(URL_+"?select=person,c",{headers:H,cache:'no-store'});
+    if(!r.ok)return;
+    const rows=await r.json();
+    for(const x of rows){if(!PEOPLE[x.person]||typeof x.c!=='string')continue;
+      if(pending&&ROUTE[page()]===x.person)continue;
+      T[x.person]=dec(x.c)}
+    cache();
+    if(!document.activeElement||document.activeElement.tagName!=='INPUT')render();
+  }catch(e){}
 }
-function patDays(){const o=[],d=parse(from),e=parse(to);while(d<=e){const k=iso(d);if(inRange(k)&&pat[wd(d)])o.push(k);d.setDate(d.getDate()+1)}return o}
-function write(days,v){const m=S[S.me].t;days.forEach(k=>{if(v)m[k]=v;else delete m[k]});save()}
+const page=()=>(location.hash.replace(/^#\/?/,'')||'').toLowerCase();
 
-function bulb(on){const c=on?'#f59a23':'#c0bebf';
-return `<svg viewBox="0 0 100 120" aria-hidden="true">${on?`<g stroke="${c}" stroke-width="5" stroke-linecap="round"><path d="M50 4v10"/><path d="M14 22l8 7"/><path d="M86 22l-8 7"/></g>`:''}<path d="M50 20c-18 0-30 13-30 29 0 11 6 18 12 25 4 5 5 8 5 14h26c0-6 1-9 5-14 6-7 12-14 12-25 0-16-12-29-30-29z" fill="${on?'#fdebc8':'#f4efec'}" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><path d="M40 90h20M41 100h18M44 110h12" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M44 74c0-10 6-14 6-22s-8-8-8-2" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/></svg>`}
+function bulb(on,cls){const c=on?'#f59a23':'#a9a6a7';
+return `<svg viewBox="0 0 100 120" aria-hidden="true">${on?`<g stroke="${c}" stroke-width="5" stroke-linecap="round"><path d="M50 4v10"/><path d="M14 22l8 7"/><path d="M86 22l-8 7"/><path d="M6 52h10"/><path d="M94 52h-10"/></g>`:''}<path d="M50 20c-18 0-30 13-30 29 0 11 6 18 12 25 4 5 5 8 5 14h26c0-6 1-9 5-14 6-7 12-14 12-25 0-16-12-29-30-29z" fill="${on?'#fdebc8':'#e9e6e4'}" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><path d="M40 90h20M41 100h18M44 110h12" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M44 74c0-10 6-14 6-22s-8-8-8-2" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/></svg>`}
 
-function render(){
-  const now=new Date(),nm=now.getHours()*60+now.getMinutes();
-  const tA=S.a.t[todayIso]||'',tB=S.b.t[todayIso]||'';
-  const both=tA&&tB?(toMin(tA)>=toMin(tB)?tA:tB):'';
-  const card=(w,t)=>`<div class="card ${S.me===w?'me':''}">${bulb(!!t&&toMin(t)<=nm)}<div class="nm">${esc(S[w].name||'Name')}</div><div class="big">${t||'--:--'}</div><div class="st">${!t?'No time set':toMin(t)<=nm?'Home':'On the way'}</div></div>`;
+function renderHome(){
+  const tA=T.a[todayIso]||'',tB=T.b[todayIso]||'';
+  const card=(w,t)=>`<div class="bulbc">${bulb(!!t)}<div class="nm">${PEOPLE[w].name}</div><div class="big">${t||'--:--'}</div><div class="st">${t?'Home time today':'Not set'}</div></div>`;
+  return `<div class="home"><h1 class="title">FAN ?</h1><p class="sub">Today's home time</p>
+  <div class="stage"><div class="grid">${card('a',tA)}${card('b',tB)}</div></div>
+  <div class="corners"><a class="corner" href="#/gan">${bulb(true)}<span>GAN's FAN time schedule</span></a><a class="corner r" href="#/lan">${bulb(true)}<span>LAN's FAN time schedule</span></a></div></div>`;
+}
+function renderSub(w){
+  const t=T[w],name=PEOPLE[w].name;
   let months='';
   const d=new Date(first.getFullYear(),first.getMonth(),1);
   while(d<=last){
@@ -101,48 +116,46 @@ function render(){
     let cells=DAYS.map(x=>`<div class="dow">${x[0]}</div>`).join('')+'<div></div>'.repeat(wd(d));
     for(let i=1;i<=n;i++){const k=iso(new Date(y,mo,i));
       if(!inRange(k)){cells+=`<button class="day off" disabled><b>${i}</b></button>`;continue}
-      cells+=`<button class="day${sel.includes(k)?' sel':''}${k===todayIso?' today':''}" data-d="${k}" aria-pressed="${sel.includes(k)}"><b>${i}</b><i class="a">${S.a.t[k]||'·'}</i><i>${S.b.t[k]||'·'}</i></button>`}
+      cells+=`<button class="day${sel.includes(k)?' sel':''}${k===todayIso?' today':''}" data-d="${k}" aria-pressed="${sel.includes(k)}"><b>${i}</b><i>${t[k]||'·'}</i></button>`}
     months+=`<div class="mt">${MONTHS[mo]} ${y}</div><div class="cal">${cells}</div>`;
     d.setMonth(d.getMonth()+1);
   }
   const pd=patDays();
-  document.getElementById('app').innerHTML=`
-  <h1>Who's home for dinner</h1>
-  <p class="hint">${both?'Today both home by '+both+'.':'Set your home times.'} Each bulb lights up once that person's home time has passed.</p>
-  <div class="lab">Today</div>
-  <div class="grid">${card('a',tA)}${card('b',tB)}</div>
-  <p class="bold">${both?'Dinner can start at '+both+'.':'Dinner time shows here once both times are set for today.'}</p>
-  <div class="lab">Who are you?</div>
-  <div class="seg">${['a','b'].map(w=>`<button class="${S.me===w?'on':''}" data-me="${w}">${esc(S[w].name||'Name')}</button>`).join('')}</div>
-  <p class="hint" style="margin-top:8px">You are editing ${esc(S[S.me].name)}'s times.</p>
-  <label style="margin-top:8px">Your name<input id="nm" value="${esc(S[S.me].name)}"></label>
+  return `<a class="back" href="#/">&larr; Back</a>
+  <h1 class="title" style="font-size:44px;margin-top:8px">${name}'s FAN time</h1>
+  <p class="sub">Set when ${name} is home each day. The bulb on the first page lights up once a time is set.</p>
   <h2>Calendar</h2>
-  <p class="hint">Tap days to select them, then set one time for all. Each day shows ${esc(S.a.name)} on top and ${esc(S.b.name)} below.</p>
+  <p class="hint">Tap days to select them, then set one time for all.</p>
   ${months}
   <h2>Set the selected days</h2>
   <p class="hint">${sel.length?sel.length+' day(s) selected.':'No days selected. Tap days in the calendar.'}</p>
   <label>Home at<input type="time" id="tm" value="${time}"></label>
   <div class="act"><button class="pri" id="applysel" ${sel.length?'':'disabled'}>Apply to selected</button><button id="clrsel" ${sel.length?'':'disabled'}>Clear selected</button><button id="unsel" ${sel.length?'':'disabled'}>Unselect all</button></div>
   <h2>Repeat by weekday</h2>
-  <p class="hint">Pick weekdays and a date range, then set one time on every matching day. For example every Mon to Fri for all three months.</p>
+  <p class="hint">Pick weekdays and a date range, then set one time on every matching day.</p>
   <div class="chips">${DAYS.map((x,i)=>`<button class="${pat[i]?'on':''}" data-p="${i}" aria-pressed="${!!pat[i]}">${x}</button>`).join('')}</div>
   <div class="rng" style="margin-top:12px"><label>From<input type="date" id="fr" value="${from}" min="${iso(first)}" max="${iso(last)}"></label><label>To<input type="date" id="to" value="${to}" min="${iso(first)}" max="${iso(last)}"></label></div>
   <p class="hint">${pd.length} day(s) match, at the time set above.</p>
   <div class="act"><button class="pri" id="applypat" ${pd.length?'':'disabled'}>Apply to matching days</button><button id="clrpat" ${pd.length?'':'disabled'}>Clear matching days</button></div>
   ${msg?`<p class="bold" role="status">${msg}</p>`:''}
-  <p class="foot">${STORE?'Times are shared: each of you edits your own, and the other person sees them within a minute. Anyone with this page address can open and edit.':'Preview. Times are saved on this device only and are not shared yet.'} ${sync}</p>`;
+  <p class="foot">Anyone with this page address can open and edit. ${sync}</p>`;
+}
+function patDays(){const o=[],d=parse(from),e=parse(to);while(d<=e){const k=iso(d);if(inRange(k)&&pat[wd(d)])o.push(k);d.setDate(d.getDate()+1)}return o}
+function write(w,days,v){days.forEach(k=>{if(v)T[w][k]=v;else delete T[w][k]});save(w)}
+function render(){
+  const w=ROUTE[page()];
+  document.getElementById('app').innerHTML=w?renderSub(w):renderHome();
 }
 const app=document.getElementById('app');
 app.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b||b.disabled)return;
+  const w=ROUTE[page()];const b=e.target.closest('button');if(!w||!b||b.disabled)return;
   if(b.dataset.d){const k=b.dataset.d;sel=sel.includes(k)?sel.filter(x=>x!==k):[...sel,k]}
-  else if(b.dataset.me){S.me=b.dataset.me;sel=[];save(false);pull()}
   else if(b.dataset.p){pat[+b.dataset.p]=pat[+b.dataset.p]?0:1}
-  else if(b.id==='applysel'){write(sel,time);msg='Set '+sel.length+' day(s) to '+time+'.';sel=[]}
-  else if(b.id==='clrsel'){write(sel,'');msg='Cleared '+sel.length+' day(s).';sel=[]}
+  else if(b.id==='applysel'){write(w,sel,time);msg='Set '+sel.length+' day(s) to '+time+'.';sel=[]}
+  else if(b.id==='clrsel'){write(w,sel,'');msg='Cleared '+sel.length+' day(s).';sel=[]}
   else if(b.id==='unsel'){sel=[]}
-  else if(b.id==='applypat'){const d=patDays();write(d,time);msg='Set '+d.length+' day(s) to '+time+'.'}
-  else if(b.id==='clrpat'){const d=patDays();write(d,'');msg='Cleared '+d.length+' day(s).'}
+  else if(b.id==='applypat'){const d=patDays();write(w,d,time);msg='Set '+d.length+' day(s) to '+time+'.'}
+  else if(b.id==='clrpat'){const d=patDays();write(w,d,'');msg='Cleared '+d.length+' day(s).'}
   const y=scrollY;render();scrollTo(0,y);
 });
 app.addEventListener('change',e=>{
@@ -150,9 +163,9 @@ app.addEventListener('change',e=>{
   if(t.id==='tm'){time=t.value;render()}
   else if(t.id==='fr'){from=t.value;render()}
   else if(t.id==='to'){to=t.value;render()}
-  else if(t.id==='nm'){S[S.me].name=t.value.trim();save();render()}
 });
-render();pull();setInterval(pull,60000);setInterval(render,60000);
+window.addEventListener('hashchange',()=>{sel=[];msg='';sync='';render();scrollTo(0,0);pull()});
+render();pull();setInterval(pull,60000);
 </script>
 </body>
 </html>

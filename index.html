@@ -56,7 +56,7 @@ input{font:inherit;font-size:18px;color:var(--ink);min-height:44px;padding:0 8px
 .bold{font-weight:600;margin-top:12px}
 .foot{color:var(--ink2);margin-top:28px;border-top:1px solid var(--line);padding-top:12px;font-size:13px}
 @media(max-width:380px){.title{font-size:52px}.title.big1{font-size:clamp(92px,30vw,150px)}}
-.mw.h::-webkit-scrollbar{display:none}</style>
+.mw.h::-webkit-scrollbar{display:none}#pk{position:fixed;inset:0;background:rgba(37,31,33,.25);display:flex;align-items:flex-end;z-index:50}.ps{width:100%;background:#fffdf8;border-top:2.5px solid var(--ink);border-radius:18px 18px 0 0;padding:12px 16px 18px}.pw{position:relative;display:flex;justify-content:center;align-items:center;gap:6px;height:200px}.pc{height:200px;width:90px;overflow-y:scroll;scroll-snap-type:y mandatory;padding:80px 0;box-sizing:border-box;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pc::-webkit-scrollbar{display:none}.pi{height:40px;line-height:40px;text-align:center;scroll-snap-align:center;font:400 26px Chewy,"Comic Sans MS",cursive;color:#a39da0;cursor:pointer}.pi.on{color:var(--ink)}.pcol{font:400 28px Chewy,cursive}.pbar{position:absolute;left:18%;right:18%;top:80px;height:40px;background:rgba(106,166,245,.25);border-radius:10px;pointer-events:none}.pf{display:flex;justify-content:flex-end;margin-top:6px}#pok{font-size:28px;min-height:50px;width:68px;padding:0;border:2.5px solid var(--ink);border-radius:14px;background:#d6f0dc;box-shadow:3px 3px 0 var(--ink)}.tbtn{flex:1 1 0;max-width:150px;min-width:0;min-height:34px;padding:0 4px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:600 16px/1 -apple-system,Arial,sans-serif;text-shadow:none}.trow.isout .tbtn{opacity:.4}</style>
 </head>
 <body>
 <main id="app"></main>
@@ -118,7 +118,7 @@ function renderHome(){
   <div class="stage"><div class="grid">${card('a',tA)}${card('b',tB)}</div></div>
   </div>`;
 }
-const sqs=(l,btns)=>`<div class="sqg trow${out?' isout':''}"><label class="sq sqt">${l}<input type="time" id="tm" value="${time}"></label><button class="sq sqo${out?' on':''} outb" data-out="1" aria-pressed="${out}">EAT Outside XD</button>${btns}</div>`;
+const sqs=(l,btns)=>`<div class="sqg trow${out?' isout':''}"><div class="sq sqt">${l}<button type="button" class="tbtn" id="tm" aria-label="Choose time">${time}</button></div><button class="sq sqo${out?' on':''} outb" data-out="1" aria-pressed="${out}">EAT Outside XD</button>${btns}</div>`;
 function renderSub(w){
   const t=T[w],name=PEOPLE[w].name;
   let months='';
@@ -153,6 +153,21 @@ function renderSub(w){
 function patDays(){const o=[],d=parse(from),e=parse(to);while(d<=e){const k=iso(d);if(inRange(k)&&pat[wd(d)])o.push(k);d.setDate(d.getDate()+1)}return o}
 function write(w,days,v){days.forEach(k=>{if(v)T[w][k]=v;else delete T[w][k]});save(w)}
 let cv='v';
+function openPicker(){
+  if(document.getElementById('pk'))return;
+  const p2=n=>String(n).padStart(2,'0');let v=time.split(':').map(Number);
+  const col=(n,id)=>`<div class="pc" id="${id}">${Array.from({length:n},(_,i)=>`<div class="pi" data-i="${i}">${p2(i)}</div>`).join('')}</div>`;
+  const d=document.createElement('div');d.id='pk';
+  d.innerHTML=`<div class="ps" role="dialog" aria-label="Choose time"><div class="pw"><div class="pbar"></div>${col(24,'ph')}<div class="pcol">:</div>${col(60,'pm')}</div><div class="pf"><button type="button" id="pok" aria-label="Confirm time">\u2705</button></div></div>`;
+  document.body.appendChild(d);
+  [['ph',0],['pm',1]].forEach(([id,k])=>{const c=document.getElementById(id);
+    const mark=()=>{[...c.children].forEach((x,i)=>x.classList.toggle('on',i===v[k]))};
+    c.scrollTop=v[k]*40;mark();
+    c.addEventListener('scroll',()=>{const i=Math.max(0,Math.min(c.children.length-1,Math.round(c.scrollTop/40)));if(i!==v[k]){v[k]=i;mark()}});
+    c.addEventListener('click',e=>{const it=e.target.closest('.pi');if(it)c.scrollTo({top:it.dataset.i*40,behavior:'smooth'})});
+  });
+  document.getElementById('pok').addEventListener('click',()=>{time=p2(v[0])+':'+p2(v[1]);d.remove();const y=scrollY;render();scrollTo(0,y)});
+}
 function render(){
   const w=ROUTE[page()];
   const o=document.querySelector('.mw.h'),sl=o?o.scrollLeft:0;
@@ -166,6 +181,7 @@ app.addEventListener('click',e=>{
   if(b&&b.dataset.step){const p=b.dataset.w,cur=T[p][todayIso];if(cur&&cur!=='out'){const m=Math.max(0,Math.min(1425,toMin(cur)+(+b.dataset.step)));T[p][todayIso]=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');cache();render();save(p)}return}
   const w=ROUTE[page()];if(!w||!b||b.disabled)return;
   if(b.dataset.out){out=!out}
+  else if(b.id==='tm'){openPicker();return}
   else if(b.dataset.cv){cv=b.dataset.cv}
   else if(b.dataset.mode){mode=b.dataset.mode;sel=[];msg=''}
   else if(b.dataset.d){const k=b.dataset.d;sel=sel.includes(k)?sel.filter(x=>x!==k):[...sel,k]}

@@ -54,6 +54,10 @@ const toMin=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
 const wd=d=>(d.getDay()+6)%7;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+const ANCHOR=new Date(2026,10,27),N=130;
+const dayIdx=k=>Math.round((parse(k)-ANCHOR)/864e5);
+function enc(t){const a=Array(N).fill('---');for(const k in t){const i=dayIdx(k);if(i>=0&&i<N)a[i]=toMin(t[k]).toString(36).padStart(3,'0')}return a.join('')}
+function dec(c){const t={};for(let i=0;i<N;i++){const v=c.slice(i*3,i*3+3);if(v.length===3&&v!=='---'){const d=new Date(ANCHOR);d.setDate(d.getDate()+i);const m=parseInt(v,36);t[iso(d)]=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}}return t}
 const today=new Date(),todayIso=iso(today);
 const first=parse(todayIso);const last=new Date(first);last.setMonth(last.getMonth()+3);last.setDate(last.getDate()-1);
 const inRange=k=>k>=iso(first)&&k<=iso(last);
@@ -65,7 +69,7 @@ let sel=[],time='19:00',pat=[1,1,1,1,1,0,0],from=iso(first),to=iso(last),msg='',
 function save(push=true){
   try{localStorage.setItem('dinner.v1',JSON.stringify(S))}catch(e){}
   if(STORE&&push){
-    fetch(STORE+IDS[S.me],{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'dinner-'+S.me,data:S[S.me]})})
+    fetch(STORE+IDS[S.me],{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'dinner-'+S.me,data:{name:S[S.me].name,c:enc(S[S.me].t)}})})
       .then(r=>{sync=r.ok?'Saved and shared.':'Could not save to the shared store.';render()})
       .catch(()=>{sync='Could not reach the shared store.';render()});
   }
@@ -74,7 +78,7 @@ async function pull(){
   if(!STORE)return;
   for(const w of ['a','b']){
     if(w===S.me&&Object.keys(S[w].t).length)continue;
-    try{const r=await fetch(STORE+IDS[w],{cache:'no-store'});if(r.ok){const j=(await r.json()).data;if(j&&j.t&&j.name){S[w]=j}}}catch(e){}
+    try{const r=await fetch(STORE+IDS[w],{cache:'no-store'});if(r.ok){const j=(await r.json()).data;if(j&&typeof j.c==='string'&&j.name){S[w]={name:j.name,t:dec(j.c)}}}}catch(e){}
   }
   try{localStorage.setItem('dinner.v1',JSON.stringify(S))}catch(e){}
   if(!document.activeElement||!['INPUT'].includes(document.activeElement.tagName))render();

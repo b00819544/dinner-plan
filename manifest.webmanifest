@@ -1,0 +1,9 @@
+{
+  "name": "FAN ?",
+  "short_name": "FAN ?",
+  "start_url": "/dinner-plan/#/",
+  "scope": "/dinner-plan/",
+  "display": "standalone",
+  "background_color": "#fffdf8",
+  "theme_color": "#fffdf8"
+}

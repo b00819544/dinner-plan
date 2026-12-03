@@ -153,7 +153,7 @@ function renderSub(w){
   <div class="mw ${cv}">${months}</div>
   ${cv==='h'?`<div class="mn"><button type="button" class="sq" data-mn="-1" aria-label="Previous month" ${mi<=0?'disabled':''}>&lt;</button><button type="button" class="sq" data-mn="1" aria-label="Next month" ${mi>=nm-1?'disabled':''}>&gt;</button></div>`:''}
   ${mode==='sel'?selPanel:''}<!--selbelow-->
-  ${mode==='sel'?`<div class="sqg" id="applysel2"><button class="sq sqa" id="applysel" ${sel.length?'':'disabled'}>Apply to selected ✅</button><button class="sq sqc" id="clrsel" ${sel.length?'':'disabled'}>remove 🪏</button><button class="sq sqy" id="unsel" ${sel.length?'':'disabled'}>unselect 🙅</button></div>`:''}
+  ${mode==='sel'?`<div class="sqg" id="applysel2"><button class="sq sqa" id="applysel" ${sel.length?'':'disabled'}>Apply to selected ✅</button><button class="sq sqy" id="unsel" ${sel.length?'':'disabled'}>unselect 🙅</button><button class="sq sqc" id="clrsel" ${sel.length?'':'disabled'}>remove 🪏</button></div>`:''}
   <p class="foot">Anyone with this page address can open and edit. ${sync}</p>`;
 }
 function patDays(){const o=[],d=parse(from),e=parse(to);while(d<=e){const k=iso(d);if(inRange(k)&&pat[wd(d)])o.push(k);d.setDate(d.getDate()+1)}return o}

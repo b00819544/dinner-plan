@@ -137,7 +137,7 @@ function renderSub(w){
   }
   const pd=patDays();
   const selPanel=`<p class="hint">${sel.length?sel.length+' day(s) selected.':'No days selected. Tap days in the calendar below.'}</p>
-  ${sqs('Home at',`<button class="sq sqa" id="applysel" ${sel.length?'':'disabled'}>Apply to selected ✅</button><button class="sq sqc" id="clrsel" ${sel.length?'':'disabled'}>remove 🪏</button><button class="sq sqy" id="unsel" ${sel.length?'':'disabled'}>unselect 🙅</button>`)}`;
+  ${sqs('Home at','')}`;
   const patPanel=`<p class="hint">Pick weekdays and a date range, then set a time for every matching day. Calendar days can't be tapped in this mode.</p>
   <div class="chips">${DAYS.map((x,i)=>`<button class="${pat[i]?'on':''}" data-p="${i}" aria-pressed="${!!pat[i]}">${x}</button>`).join('')}</div>
   <div class="rng" style="margin-top:12px"><label>From<input type="date" id="fr" value="${from}" min="${iso(first)}" max="${iso(last)}"></label><label>To<input type="date" id="to" value="${to}" min="${iso(first)}" max="${iso(last)}"></label></div>
@@ -145,19 +145,19 @@ function renderSub(w){
   ${sqs('Set a time',`<button class="sq sqa" id="applypat" ${pd.length?'':'disabled'}>Apply to matching days</button><button class="sq sqc" id="clrpat" ${pd.length?'':'disabled'}>Clear matching days</button>`)}`;
   return `<a class="back" href="#/">&larr; Back</a>
   <div class="trow2"><h1 class="title" style="font-size:44px;margin-top:8px">${name}'s FAN time</h1><button type="button" class="rset" id="rset" aria-expanded="${rso}">Reminder setting</button></div>
-  <p class="sub">Set when ${name} is home each day. The bulb on the first page lights up once a time is set.</p>
   <div class="slider" role="group" aria-label="Mode"><button class="${mode==='sel'?'on':''}" data-mode="sel" aria-pressed="${mode==='sel'}">Set the selected days</button><button class="${mode==='pat'?'on':''}" data-mode="pat" aria-pressed="${mode==='pat'}">Repeat by weekday</button></div>
   ${mode==='sel'?selPanel:patPanel}
   ${msg?`<p class="bold" role="status">${msg}</p>`:''}
   ${rso?`<div class="pn"><div class="pt"><b>\u{1F514}</b>${({off:`Reminders for ${name} are off.`,busy:'Turning on\u2026',on:`Reminders are on for ${name}: \u9971\u5426\uFF5E at 12, 14, 15, 16, 17h (Paris) on weekdays if no time is set.`,install:'To get reminders, open this page from the Home Screen icon.',unsup:"This browser can't show reminders.",denied:'Notifications are blocked. Allow them in the phone settings.'})[ps]}${pend?`<span class="pm">${pend}</span>`:''}</div>${ps==='off'?'<button type="button" class="sq spn" id="pon">Turn on</button>':ps==='on'?'<button type="button" class="sq spn" id="ptest">Test</button>':''}</div>`:''}
-  <div class="ch"><h2>Calendar</h2><div class="ct" role="group" aria-label="Calendar layout"><button class="${cv==='v'?'on':''}" data-cv="v" aria-pressed="${cv==='v'}">Stack</button><button class="${cv==='h'?'on':''}" data-cv="h" aria-pressed="${cv==='h'}">Swipe</button></div></div>
+  <div class="ch"><h2>Calendar</h2><div class="ct" role="group" aria-label="Calendar layout"><button class="${cv==='h'?'on':''}" data-cv="h" aria-pressed="${cv==='h'}">Swipe</button><button class="${cv==='v'?'on':''}" data-cv="v" aria-pressed="${cv==='v'}">Stack</button></div></div>
   <div class="mw ${cv}">${months}</div>
   ${cv==='h'?`<div class="mn"><button type="button" class="sq" data-mn="-1" aria-label="Previous month" ${mi<=0?'disabled':''}>&lt;</button><button type="button" class="sq" data-mn="1" aria-label="Next month" ${mi>=nm-1?'disabled':''}>&gt;</button></div>`:''}
+  ${mode==='sel'?`<div class="sqg" id="applysel2"><button class="sq sqa" id="applysel" ${sel.length?'':'disabled'}>Apply to selected ✅</button><button class="sq sqc" id="clrsel" ${sel.length?'':'disabled'}>remove 🪏</button><button class="sq sqy" id="unsel" ${sel.length?'':'disabled'}>unselect 🙅</button></div>`:''}
   <p class="foot">Anyone with this page address can open and edit. ${sync}</p>`;
 }
 function patDays(){const o=[],d=parse(from),e=parse(to);while(d<=e){const k=iso(d);if(inRange(k)&&pat[wd(d)])o.push(k);d.setDate(d.getDate()+1)}return o}
 function write(w,days,v){days.forEach(k=>{if(v)T[w][k]=v;else delete T[w][k]});save(w)}
-let cv='v',mi=0;
+let cv='h',mi=0;
 const FN='https://qiyjmqldzpdcapauvkpw.supabase.co/functions/v1/notify',VAPID='BA4qJyaGJUdntUBqF8unEkMXuUxsTem8nvfveP-SxnJRPZFO6qerxp27sc43t-32RbeYK029kn8ETFvjgWbYXI4';
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const standalone=()=>navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);

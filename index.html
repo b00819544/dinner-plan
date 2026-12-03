@@ -136,8 +136,8 @@ function renderSub(w){
     d.setMonth(d.getMonth()+1);
   }
   const pd=patDays();
-  const selPanel=`<p class="hint">${sel.length?sel.length+' day(s) selected.':'No days selected. Tap days in the calendar below.'}</p>
-  ${sqs('Home at','')}`;
+  const selPanel=`${sqs('Home at','')}
+  <p class="hint"${sel.length?'':' style="color:#d93025;font-weight:600"'}>${sel.length?sel.length+' day(s) selected.':'No days selected. Tap days in the calendar below.'}</p>`;
   const patPanel=`<p class="hint">Pick weekdays and a date range, then set a time for every matching day. Calendar days can't be tapped in this mode.</p>
   <div class="chips">${DAYS.map((x,i)=>`<button class="${pat[i]?'on':''}" data-p="${i}" aria-pressed="${!!pat[i]}">${x}</button>`).join('')}</div>
   <div class="rng" style="margin-top:12px"><label>From<input type="date" id="fr" value="${from}" min="${iso(first)}" max="${iso(last)}"></label><label>To<input type="date" id="to" value="${to}" min="${iso(first)}" max="${iso(last)}"></label></div>
